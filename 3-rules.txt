@@ -1,0 +1,6 @@
+# Illustrative ruleset, written to show the failure modes rather than to be good.
+# Format: <hide|review|allow> <regex>, first match wins.
+hide \bغبي\b
+hide \bحمار\b
+review \bكلب\b
+review \bحقير\b

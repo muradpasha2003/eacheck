@@ -1,0 +1,13 @@
+# Illustrative sample only: written to exercise the tool, not collected from a real feed.
+# Format: text<TAB>label
+انت غبي	hide
+مش غبي يا عم، الراجل مش فاهم الموضوع	allow
+هو قال له "انت غبي" على سبيل المزاح	review
+يا حمار شوف الشغل الأول	hide
+حرام عليك تسيبها كده	allow
+الكلام ده حقير بصراحة	review
+انت كلب في الشغل والكل شايف	review
+الله يكرمك، الكلام ده فادني جدًا	allow
+المشكلة مش في الكود، المشكلة في الفلوس	allow
+ده كلام غبي ومش منطقي خالص	hide
+أنا مش شايف إنه غبي، بالعكس	allow
