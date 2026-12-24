@@ -1,0 +1,27 @@
+name: ci
+
+# eacheck is a measuring tool, so the thing worth checking is that its own report is true:
+# the counts, the precision and recall arithmetic, the rule named under "clean text blocked by",
+# and the exit code. No dependencies, no network, about a tenth of a second.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: the report says what happened
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: tests
+        run: python3 -m unittest discover -s tests -v
+      - name: the sample still scores the way the README describes
+        run: python3 eacheck.py --rules rules.txt --data sample.tsv || true

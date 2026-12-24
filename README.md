@@ -21,6 +21,17 @@ review \bكلب\b
 
 The sample is `text<TAB>label`, where label is `hide`, `review` or `allow`. `review` counts as acting on the text, because a human still has to look at it.
 
+## Tests
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+The tests check the report rather than the ruleset: that the counts and the precision and recall
+arithmetic match a hand-computed sample, that the rule named under "clean text blocked by" is one
+that actually blocks, and that a rule file with a bad regex says which line. CI runs them on every
+push and pull request.
+
 ## Use
 
 ```
