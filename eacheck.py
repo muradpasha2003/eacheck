@@ -105,7 +105,13 @@ def main(argv=None):
     precision = tp / (tp + fp) if tp + fp else float("nan")
     recall = tp / (tp + fn) if tp + fn else float("nan")
     print(f"rows          {total}")
-    print(f"caught        {tp}   (correct action)")
+    wrong = sum(1 for e in errors if e[0] == "wrong action")
+    if wrong:
+        # tp counts every row where the filter acted on abusive text, including the ones where it
+        # acted with the wrong action. Calling all of them correct was not true.
+        print(f"caught        {tp}   ({tp - wrong} correct action, {wrong} wrong action)")
+    else:
+        print(f"caught        {tp}   (correct action)")
     print(f"false pos.    {fp}")
     print(f"missed        {fn}")
     print(f"clean passed  {tn}")
@@ -130,6 +136,8 @@ def main(argv=None):
         if label != "allow":
             continue
         for action, rx, pattern in rules:
+            if action == "allow":
+                continue      # an allow rule blocks nothing, so it cannot be the reason text was blocked
             if rx.search(text):
                 fp_rules[pattern] += 1
                 break
